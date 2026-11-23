@@ -688,6 +688,8 @@ To suppress the /Indenting region.../ message
   (use-package password-store)
   (defalias 'psc #'password-store-copy
     "Copy from password store")
+  (defalias 'psl #'password-store-url
+    "Open password store url in browser")
 #+end_src
 ** [[https://ledger-cli.org][Ledger]]
 #+begin_src emacs-lisp
