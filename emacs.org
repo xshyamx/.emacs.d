@@ -998,53 +998,6 @@ and organizing it.
 #+begin_src emacs-lisp
   (add-hook 'project-notes-file-hook #'project-notes-mode)
 #+end_src
-** Generate email content from interview notes
-To use in daily notes
-#+begin_src emacs-lisp
-  (defun interview-email ()
-    "Generate email content from interview notes in org mode"
-    (interactive)
-    (save-excursion
-      (let* ((el (org-element-at-point))
-  	   (pel (org-element-property :parent el)))
-        (if (and
-  	   (eq 'headline (org-element-type el))
-  	   (string= "Interviews" (org-element-property :title pel)))
-  	  (let* ((content
-  		  (buffer-substring-no-properties
-  		   (org-element-property :contents-begin el)
-  		   (org-element-property :contents-end el)))
-  		 (fn (make-temp-file "org-export" nil ".html")))
-  	    (with-temp-buffer
-  	      (insert "#+EXPORT_FILE_NAME: " fn "\n")
-  	      (insert "#+html: <!doctype html>\n\n")
-  	      (insert "#+html: <style> body "
-  		      "{font-family: sans-serif; font-size: 12pt;}"
-  		      "</style>\n\n")
-  	      (insert "Hi,\n\nPlease find below my observations "
-  		      "from my discussion with ")
-  	      (insert "*" (org-element-property :title el) "*\n\n")
-  	      (insert content)
-  	      (goto-char (point-min))
-  	      (when (re-search-forward
-  		     (rx bol (+ "*") (+ space) (*? any) ":noexport:")
-  		     nil t)
-  		(delete-region (match-beginning 0) (point-max))
-  		(forward-line -2))
-  	      (when (re-search-forward
-  		     (rx bol "- " (group (? "Not ") "Recommended"))
-  		     nil t)
-  		(replace-match "- *\\1*"))
-  	      (goto-char (point-max))
-  	      (insert "\n\nRegards,\n\nShyam")
-  	      (org-html-export-to-html nil nil nil t nil)
-  	      (browse-url fn)
-
-  	      ))
-  	(user-error "Not under an \"Interviews\" heading")))))
-
-  (keymap-set org-mode-map "C-c e" #'interview-email)
-#+end_src
 ** Get active tab in firefox as org link
 Find current profile directory from [[elisp:(browse-url-firefox "about:profiles")][about:profiles]]
 #+begin_example emacs-lisp
@@ -1408,6 +1361,9 @@ Prompt for description and copy the screenshot basename of the for
 #+begin_src emacs-lisp
   ;; ibuffer customizations for marking buffers
   (require 'ibuffer-init)
+
+  ;; load interview-email
+  (require 'interview-email)
 
   ;; load interview csv
   (require 'interview-csv)
