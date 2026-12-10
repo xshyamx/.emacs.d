@@ -1,0 +1,64 @@
+#+title: Project Notes Organization Scheme
+#+author: shyam <shyamsundar.shanmugam@wipro.com>
+# -*- org-export-use-babel: nil; -*-
+#+year: 2024
+#+created: 2024-11-29
+#+options:  num:nil broken-links:mark
+#+property: header-args :eval never-export
+#+startup: overview hideblocks
+#+html_head: <link rel="stylesheet" href="../shyam/macbook/org-includes/org.css"></link>
+#+html_head: <link rel="stylesheet" href="../shyam/macbook/org-includes/slideshow.css"></link>
+#+html_head: <script src="../shyam/macbook/org-includes/org.js"></script>
+#+html_head: <script src="../shyam/macbook/org-includes/slideshow.js"></script>
+* Folder Structure
+** Top-level
+#+caption: Top-level folders
+[[./img/top-level.png]]
+
+#+caption: Top-level folders
+| Folder                        | Description                                                   |
+|-------------------------------+---------------------------------------------------------------|
+| =<project>/=                    | Project folder =<year>-<month>--<customer>-<project/context>=  |
+| =zzz-projects=                  | Archived projects                                             |
+| =zzz-projects/<year>/=          | Projects grouped by =<year>=                                  |
+| =zzz-projects/<year>/<project>= | Archived =<project>= in =<year>=                              |
+
+** Project structure
+#+caption: Project folder structure
+[[./img/project-structure.png]]
+
+#+caption: Project Structure
+| Folder / File                                       | Description                                                   |
+|-----------------------------------------------------+---------------------------------------------------------------|
+| =<project>/=                                        | Project folder =<year>-<month>--<customer>-<project/context>= |
+| =<project>/<project/context>-notes.org=             | Notes org file                                                |
+| =<project>/docs/=                                   | Documents recieved                                            |
+| =<project>/<task>/=                                 | Task specific folders with authored files                     |
+| =<project>/src/=                                    | Code                                                          |
+| =<project>/img/=                                    | Image assets plantuml/gv                                      |
+| =<project>/img/<slug>.plantuml=                     | PlantUML source =<slug>= is kebab case                        |
+| =<project>/img/<slug>.gv=                           | Graphviz source =<slug>= is kebab case                        |
+| =<project>/img/<slug>.png=                          | Exported image from PlantUML/Graphviz                         |
+| =<project>/img/screenshots/=                        | Screenshots captured                                          |
+| =<project>/img/screenshots/yyyy-MM-dd-<ctx>.png=    | Screenshots captured for contenxt =<ctx>=                     |
+| =<project>/img/screenshots/yyyy-MM-dd-<ctx>-01.png= | screenshot 1 for contenxt =<ctx>=                             |
+| =<project>/img/screenshots/yyyy-MM-dd-<ctx>-02.png= | screenshot 2 for contenxt =<ctx>=                             |
+
+* Project Notes Org File
+
+Each =<project/context>-notes.org= is usually organized to have a
+top-level heading for each *project/sub-project/work-assignment*.
+
+Optionally each headline can have a property =slug-prefix= which will
+be used when inserting image via =org-insert-image= <kbd>C-c i i</kbd>.
+
+#+begin_src org
+  ,* Project
+  :PROPERTIES:
+  :slug-prefix: prj
+  :END:
+#+end_src
+
+So, when the prompting for the slug the slug-prefix will be
+pre-popluated in the form =<slug-prefix>--|= where =|= represents the
+point.

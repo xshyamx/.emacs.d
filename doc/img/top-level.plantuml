@@ -1,0 +1,16 @@
+@startsalt
+' top-level
+{
+  {T
+    +=Directory/File | =Description
+		+ <color:blue><project-directory></color> | Project directory <color:blue><year>-<month>--<customer>-<project/context>
+		+ yyyy-MM--cust2-proj1/ | Example
+		+ yyyy-MM--cust3-proj1/
+    + zzz-projects/ | Archived projects
+		++ <color:blue><year>/ | Projects grouped by <color:blue><year>
+		+++ <color:blue><project-directory>/ | Archived project in <color:blue><year>
+    +++ yyyy-MM--cust1-proj1/ | Example
+		+++ yyyy-MM--cust1-proj2/
+  }
+}
+@endsalt

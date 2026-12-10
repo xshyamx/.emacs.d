@@ -1,0 +1,22 @@
+@startsalt
+' project-structure
+{
+  {T
+    += Directory/File | = Description
+    + <color:blue><project-directory></color>/ | Project folder <color:blue><year>-<month>--<customer>-<project/context>
+		++ <color:blue><project/context></color>-notes.org | Notes org file
+		++ docs/ | Documents recieved
+		++ src/ | Code
+		++ img/ | Image assets plantuml/gv
+		+++ <color:blue><slug></color>.plantuml | PlantUML source <color:blue><slug></color> is kebab case
+		+++ <color:blue><slug></color>.gv | Graphviz source <color:blue><slug></color> is kebab case
+		+++ <color:blue><slug></color>.png | Exported image from PlantUML/Graphviz
+		+++ screenshots/ | Screenshots captured
+		++++ yyyy-MM-dd-<color:blue><ctx></color>.png | Screenshots captured for context <color:blue><ctx>
+		++++ yyyy-MM-dd-<color:blue><ctx></color>-01.png | screenshot 1 for context <color:blue><ctx></color>
+		++++ yyyy-MM-dd-<color:blue><ctx></color>-02.png | screenshot 2 for context <color:blue><ctx></color>
+  }
+}
+
+
+@endsalt
